@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdoul Wahab Souna · Data Science & IA</title>
+<meta name="description" content="Portfolio d'Abdoul Wahab Souna, étudiant en Master 2 Data Science & IA à l'EILCO. Recherche un stage de fin d'études à partir de février 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2344; --navy-2:#1b3a6b; --accent:#2f7df6; --accent-soft:#e8f0fe;
+    --green:#1f9d63; --bg:#f6f8fb; --card:#ffffff; --text:#1c2433; --muted:#5b6678; --line:#e3e8ef;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* language switch */
+  body.en .fr{display:none!important}
+  body:not(.en) .en{display:none!important}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-weight:800;color:var(--navy);text-decoration:none;letter-spacing:-.02em}
+  .links{display:flex;gap:22px;align-items:center}
+  .links a{text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500}
+  .links a:hover{color:var(--navy)}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font:600 .82rem 'Inter',sans-serif;cursor:pointer;color:var(--navy)}
+  @media(max-width:720px){.links a{display:none}}
+
+  /* hero */
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:84px 0 92px}
+  .hero{display:flex;gap:44px;align-items:center}
+  .avatar{flex:0 0 150px;height:150px;border-radius:50%;background:#fff1;border:3px solid #ffffff40;display:grid;place-items:center;font-size:2.8rem;font-weight:800;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .tag{display:inline-flex;align-items:center;gap:8px;background:#ffffff18;border:1px solid #ffffff30;padding:6px 14px;border-radius:999px;font-size:.85rem;margin-bottom:18px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px #3ddc8433}
+  h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.15;letter-spacing:-.03em;margin-bottom:12px}
+  .sub{font-size:1.1rem;color:#d5def0;max-width:620px;margin-bottom:28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:#fff;color:var(--navy)}
+  .btn.ghost{border:1px solid #ffffff55;color:#fff}
+  @media(max-width:720px){.hero{flex-direction:column;text-align:center}.btns{justify-content:center}.sub{margin-left:auto;margin-right:auto}}
+
+  /* sections */
+  section{padding:76px 0}
+  h2{font-size:1.75rem;letter-spacing:-.02em;color:var(--navy);margin-bottom:8px}
+  .lead{color:var(--muted);margin-bottom:36px;max-width:640px}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+  .card:hover{box-shadow:0 12px 30px -12px #0f234433;transform:translateY(-3px)}
+  .card.featured{grid-column:1/-1;border-left:4px solid var(--green)}
+  .card .icon{font-size:1.8rem;margin-bottom:10px}
+  .card h3{font-size:1.12rem;color:var(--navy);margin-bottom:6px}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .badge.star{background:#e6f6ee;color:var(--green)}
+  .badge.wip{background:#fff4e0;color:#b26a00}
+  .card p{color:var(--muted);font-size:.94rem;margin-bottom:12px}
+  .card ul{color:var(--muted);font-size:.93rem;margin:0 0 14px 18px}
+  .metric{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;padding:2px 8px;border-radius:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .chip{font-size:.76rem;font-weight:600;background:#f0f3f8;color:var(--navy-2);padding:4px 10px;border-radius:6px}
+  .card a.more{margin-top:14px;font-weight:600;font-size:.9rem;color:var(--accent);text-decoration:none}
+  .card a.more:hover{text-decoration:underline}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .skill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .skill h4{color:var(--navy);font-size:.98rem;margin-bottom:12px}
+
+  /* timeline */
+  .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tl{border-left:2px solid var(--line);margin-left:8px}
+  .tl-item{position:relative;padding:0 0 30px 28px}
+  .tl-item::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .tl-item .date{font-size:.83rem;font-weight:700;color:var(--accent)}
+  .tl-item h4{color:var(--navy);font-size:1.05rem}
+  .tl-item p{color:var(--muted);font-size:.93rem}
+
+  /* contact */
+  .contact{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:18px;padding:48px;text-align:center}
+  .contact h2{color:#fff}
+  .contact p{color:#d5def0;margin:0 auto 26px;max-width:560px}
+  .contact .btns{justify-content:center}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0 40px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Abdoul Wahab Souna</a>
+    <div class="links">
+      <a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a>
+      <a href="#competences"><span class="fr">Compétences</span><span class="en">Skills</span></a>
+      <a href="#parcours"><span class="fr">Parcours</span><span class="en">Education</span></a>
+      <a href="#contact">Contact</a>
+      <button class="lang" id="langBtn" aria-label="Changer de langue">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <!-- Pour mettre ta photo : ajoute photo.jpg dans le dépôt et remplace "AS" par <img src="photo.jpg" alt="Abdoul Wahab Souna"> -->
+    <div class="avatar">AS</div>
+    <div>
+      <div class="tag"><span class="dot"></span>
+        <span class="fr">Recherche un stage de 6 mois · février 2027</span>
+        <span class="en">Open to a 6-month internship · February 2027</span>
+      </div>
+      <h1>Abdoul Wahab Souna</h1>
+      <p class="sub">
+        <span class="fr">Étudiant en Master 2 Data Science &amp; IA à l'EILCO. J'aime mener un projet de bout en bout : des données brutes jusqu'au modèle, puis jusqu'à une API utilisable.</span>
+        <span class="en">Master's student in Data Science &amp; AI at EILCO, France. I like building projects end to end: from raw data to a trained model, then to an API anyone can use.</span>
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="#projets"><span class="fr">Voir mes projets</span><span class="en">See my projects</span></a>
+        <a class="btn ghost" href="https://github.com/8Abdoul" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/abdoul-wahab-souna-356981308" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="projets">
+  <div class="wrap">
+    <h2><span class="fr">Projets</span><span class="en">Projects</span></h2>
+    <p class="lead">
+      <span class="fr">Une sélection de projets en deep learning, vision par ordinateur, LLM et IoT.</span>
+      <span class="en">A selection of projects in deep learning, computer vision, LLMs and IoT.</span>
+    </p>
+
+    <div class="grid">
+      <article class="card featured">
+        <div class="icon">🌳</div>
+        <h3><span class="fr">Surveillance de la déforestation par images Sentinel-2</span><span class="en">Deforestation monitoring with Sentinel-2</span><span class="badge star"><span class="fr">Projet phare</span><span class="en">Featured</span></span></h3>
+        <p>
+          <span class="fr">Segmentation de la forêt et détection des zones déboisées entre 2020 et 2024 sur des images satellites du Rondônia (Brésil).</span>
+          <span class="en">Forest segmentation and detection of deforested areas between 2020 and 2024 on satellite images of Rondônia, Brazil.</span>
+        </p>
+        <ul>
+          <li><span class="fr">U-Net (encodeur ResNet34) entraîné sur les labels ESA WorldCover : <span class="metric">IoU test 0,879</span></span><span class="en">U-Net (ResNet34 encoder) trained on ESA WorldCover labels: <span class="metric">test IoU 0.879</span></span></li>
+          <li><span class="fr">Carte des changements comparée aux données Hansen Global Forest Change, carte interactive Folium</span><span class="en">Change map compared with Hansen Global Forest Change data, interactive Folium map</span></li>
+          <li><span class="fr">Modèle servi par une API FastAPI, conteneurisé avec Docker, testé avec pytest</span><span class="en">Model served through a FastAPI API, containerized with Docker, tested with pytest</span></li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">U-Net</span><span class="chip">Sentinel-2</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">Folium</span></div>
+        <a class="more" href="https://github.com/8Abdoul/deforestation-sentinel2" target="_blank" rel="noopener"><span class="fr">Voir le code sur GitHub →</span><span class="en">View code on GitHub →</span></a>
+      </article>
+
+      <article class="card featured" style="border-left-color:var(--accent)">
+        <div class="icon">📡</div>
+        <h3><span class="fr">Maintenance prédictive IoT avec capteurs de vibration</span><span class="en">IoT predictive maintenance with vibration sensors</span><span class="badge wip"><span class="fr">En cours</span><span class="en">In progress</span></span></h3>
+        <p>
+          <span class="fr">Système embarqué qui surveille l'état d'une machine en temps réel et déclenche des alertes avant la panne. Projet en binôme, EILCO.</span>
+          <span class="en">Embedded system that monitors a machine's condition in real time and raises alerts before a failure. Team project of two, EILCO.</span>
+        </p>
+        <ul>
+          <li><span class="fr">ESP32 avec accéléromètre MPU-6050 (vibrations) et capteur DHT11 (température, humidité)</span><span class="en">ESP32 with an MPU-6050 accelerometer (vibrations) and a DHT11 sensor (temperature, humidity)</span></li>
+          <li><span class="fr">Mesures envoyées en direct et historisées dans Firebase Realtime Database</span><span class="en">Measurements streamed live and stored as history in Firebase Realtime Database</span></li>
+          <li><span class="fr">Tableau de bord web (Next.js, Firebase Hosting) avec seuils d'attention et d'alerte réglables, relus par l'ESP32</span><span class="en">Web dashboard (Next.js, Firebase Hosting) with adjustable warning and alert thresholds, read back by the ESP32</span></li>
+          <li><span class="fr">Signalisation sur place : LED verte (normal), jaune (attention), rouge (alerte) et buzzer</span><span class="en">On-site signalling: green LED (normal), yellow (warning), red (alert) and a buzzer</span></li>
+        </ul>
+        <div class="chips"><span class="chip">ESP32</span><span class="chip">MPU-6050</span><span class="chip">DHT11</span><span class="chip">Firebase</span><span class="chip">Next.js</span><span class="chip">C++ / Arduino</span><span class="chip">IoT</span></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🫁</div>
+        <h3><span class="fr">Détection de pneumonie</span><span class="en">Pneumonia detection</span><span class="badge wip"><span class="fr">En cours</span><span class="en">In progress</span></span></h3>
+        <p>
+          <span class="fr">Classifieur CNN sur des radiographies thoraciques (PneumoniaMNIST). Projet de machine learning de Master 2.</span>
+          <span class="en">CNN classifier on chest X-rays (PneumoniaMNIST). Master 2 machine learning project.</span>
+        </p>
+        <div class="chips"><span class="chip">CNN</span><span class="chip">Deep Learning</span><span class="chip">Imagerie médicale</span></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">✋</div>
+        <h3><span class="fr">Pilotage d'un robot par gestes</span><span class="en">Gesture-controlled robot</span></h3>
+        <p>
+          <span class="fr">Reconnaissance de gestes en temps réel avec MediaPipe pour commander un vrai robot (pouce levé : avancer, main ouverte : s'arrêter). Projet d'équipe, Master 1.</span>
+          <span class="en">Real-time gesture recognition with MediaPipe to drive a real robot (thumbs up: move forward, open hand: stop). Team project, Master 1.</span>
+        </p>
+        <div class="chips"><span class="chip">MediaPipe</span><span class="chip">Vision temps réel</span><span class="chip">Robotique</span></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🤖</div>
+        <h3><span class="fr">Agent conversationnel d'analyse de données</span><span class="en">Conversational data analysis agent</span></h3>
+        <p>
+          <span class="fr">Agent LLM (LLaMA 3.3 70B via Groq) qui répond à des questions sur un jeu de données en appelant des outils : filtrage, classement, corrélations, graphiques.</span>
+          <span class="en">LLM agent (LLaMA 3.3 70B via Groq) that answers questions about a dataset by calling tools: filtering, ranking, correlations, plots.</span>
+        </p>
+        <div class="chips"><span class="chip">LLM</span><span class="chip">LangChain</span><span class="chip">Tool calling</span><span class="chip">Groq</span></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">😊</div>
+        <h3><span class="fr">Reconnaissance des émotions faciales</span><span class="en">Facial emotion recognition</span></h3>
+        <p>
+          <span class="fr">CNN entraîné à classer les expressions du visage. Projet de fin d'année de Master 1.</span>
+          <span class="en">CNN trained to classify facial expressions. Master 1 final year project.</span>
+        </p>
+        <div class="chips"><span class="chip">CNN</span><span class="chip">Vision par ordinateur</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="competences" class="alt">
+  <div class="wrap">
+    <h2><span class="fr">Compétences</span><span class="en">Skills</span></h2>
+    <p class="lead"><span class="fr">Les outils que j'utilise dans mes projets.</span><span class="en">The tools I use in my projects.</span></p>
+    <div class="skills">
+      <div class="skill"><h4><span class="fr">Langages</span><span class="en">Languages</span></h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Java</span><span class="chip">MATLAB</span></div></div>
+      <div class="skill"><h4>Data &amp; Machine Learning</h4><div class="chips"><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">CNN</span><span class="chip">U-Net</span><span class="chip">NLP</span><span class="chip">LLM</span></div></div>
+      <div class="skill"><h4><span class="fr">MLOps &amp; outils</span><span class="en">MLOps &amp; tools</span></h4><div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Jupyter</span><span class="chip">Linux</span></div></div>
+      <div class="skill"><h4><span class="fr">Visualisation &amp; BI</span><span class="en">Visualization &amp; BI</span></h4><div class="chips"><span class="chip">Power BI</span><span class="chip">QlikView</span><span class="chip">matplotlib</span><span class="chip">Folium</span></div></div>
+      <div class="skill"><h4><span class="fr">IoT &amp; embarqué</span><span class="en">IoT &amp; embedded</span></h4><div class="chips"><span class="chip">ESP32</span><span class="chip">Arduino IDE</span><span class="chip">Capteurs</span><span class="chip">Firebase</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <h2><span class="fr">Parcours</span><span class="en">Education</span></h2>
+    <p class="lead"><span class="fr">Formation en informatique puis en data science et IA.</span><span class="en">A computer science background, then data science and AI.</span></p>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="date">2025 – 2027</div>
+        <h4><span class="fr">Master Ingénierie des Systèmes Complexes, spécialité Data Science &amp; IA</span><span class="en">Master's in Complex Systems Engineering, Data Science &amp; AI track</span></h4>
+        <p><span class="fr">EILCO, Calais · Master 2 en cours</span><span class="en">EILCO, Calais, France · currently in second year</span></p>
+      </div>
+      <div class="tl-item">
+        <div class="date">2024 – 2025</div>
+        <h4><span class="fr">Master 1 Data Science &amp; IA</span><span class="en">Master 1 in Data Science &amp; AI</span></h4>
+        <p><span class="fr">Université Moulay Ismail, Meknès (Maroc)</span><span class="en">Moulay Ismail University, Meknes, Morocco</span></p>
+      </div>
+      <div class="tl-item">
+        <div class="date">2021 – 2024</div>
+        <h4><span class="fr">Licence Informatique, option Génie Logiciel</span><span class="en">Bachelor's in Computer Science, Software Engineering</span></h4>
+        <p><span class="fr">Université Moulay Ismail, Meknès (Maroc)</span><span class="en">Moulay Ismail University, Meknes, Morocco</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact">
+      <h2><span class="fr">Travaillons ensemble</span><span class="en">Let's work together</span></h2>
+      <p>
+        <span class="fr">Je recherche un stage de fin d'études de 6 mois en Data Science / IA à partir de février 2027, partout en France.</span>
+        <span class="en">I'm looking for a 6-month end-of-studies internship in Data Science / AI starting February 2027, anywhere in France.</span>
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:abdoulsou8@gmail.com">abdoulsou8@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/abdoul-wahab-souna-356981308" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/8Abdoul" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Abdoul Wahab Souna</footer>
+
+<script>
+  const btn = document.getElementById('langBtn');
+  function setLang(l){
+    document.body.classList.toggle('en', l === 'en');
+    document.documentElement.lang = l;
+    btn.textContent = l === 'en' ? 'FR' : 'EN';
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch(e){}
+  setLang(saved || 'fr');
+  btn.addEventListener('click', () => setLang(document.body.classList.contains('en') ? 'fr' : 'en'));
+</script>
+</body>
+</html>
